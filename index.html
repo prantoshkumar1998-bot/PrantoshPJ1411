@@ -48,7 +48,7 @@
             align-items: center;
             justify-content: center;
         }
-        button {
+        button, .wa-btn {
             background: linear-gradient(45deg, #ff4d6d, #c9184a);
             color: white;
             border: none;
@@ -59,8 +59,10 @@
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(201, 24, 74, 0.4);
             transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
         }
-        button:active {
+        button:active, .wa-btn:active {
             transform: scale(0.95);
         }
         .floating-heart {
@@ -83,6 +85,7 @@
         <div class="heart" id="emoji">💌</div>
         <h2 id="message">Hey Pinky, I made something special just for you...</h2>
         <button id="actionBtn" onclick="nextStep()">Tap to Open ✨</button>
+        <a id="waLink" class="wa-btn" href="https://wa.me" style="display: none;">YES! ❤️</a>
     </div>
 
     <script>
@@ -124,14 +127,11 @@
                 
                 if (step === steps.length - 1) {
                     startHearts();
+                    document.getElementById("actionBtn").style.display = "none";
+                    document.getElementById("waLink").style.display = "inline-block";
                 }
                 step++;
-            } else {
-                const phone = "918920311851";
-                const msg = encodeURIComponent("Yes❤️");
-                window.location.href = "whatsapp://send?phone=" + phone + "&text=" + msg;
             }
-
         }
 
         function startHearts() {
