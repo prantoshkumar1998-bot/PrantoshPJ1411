@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For Pinky ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 25px;
+            border-radius: 26px;
+            box-shadow: 0 18px 40px rgba(180, 20, 75, 0.25);
+            max-width: 380px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .heart {
+            font-size: 54px;
+            margin-bottom: 15px;
+            animation: pulse 1.4s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+        h2 {
+            color: #c9184a;
+            font-size: 21px;
+            line-height: 1.55;
+            margin-bottom: 28px;
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(201, 24, 74, 0.4);
+            transition: transform 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.9; }
+            100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart" id="emoji">💌</div>
+        <h2 id="message">Hey Pinky, I made something special just for you...</h2>
+        <button id="actionBtn" onclick="nextStep()">Tap to Open ✨</button>
+    </div>
+
+    <script>
+        let step = 0;
+
+        const steps = [
+            {
+                emoji: "🌸",
+                text: "Pinky, out of everyone in this world, your smile is my favorite sight and your happiness means everything to me.",
+                btn: "Tap for one more thing 💖"
+            },
+            {
+                emoji: "✨",
+                text: "You make ordinary days feel magical just by being in them. Every single moment with you feels like home.",
+                btn: "One last tap... 💍"
+            },
+            {
+                emoji: "❤️",
+                text: "Pinky Jha, I don't just want you for today—I want you for every tomorrow. Will you be mine forever? 💍✨",
+                btn: "YES! ❤️"
+            }
+        ];
+
+        function nextStep() {
+            if (step < steps.length) {
+                document.getElementById("emoji").innerText = steps[step].emoji;
+                document.getElementById("message").innerText = steps[step].text;
+                document.getElementById("actionBtn").innerText = steps[step].btn;
+                
+                if (step === 2) {
+                    startHearts();
+                }
+                step++;
+            } else {
+                const reply = encodeURIComponent("YES! ❤️💍 I love you!");
+                window.location.href = "https://wa.me" + reply;
+            }
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.className = "floating-heart";
+                heart.innerText = ["❤️", "💖", "💍", "✨"][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
