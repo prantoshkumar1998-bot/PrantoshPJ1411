@@ -127,9 +127,11 @@
                 }
                 step++;
             } else {
-                const reply = encodeURIComponent("YES! ❤️💍 I love you!");
-                window.location.href = "https://whatsapp.com" + reply;
+                const phone = "918920311851";
+                const msg = encodeURIComponent("Yes❤️");
+                window.location.href = "whatsapp://send?phone=" + phone + "&text=" + msg;
             }
+
         }
 
         function startHearts() {
